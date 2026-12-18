@@ -1,0 +1,16 @@
+/build/
+*.3mf
+*.3mf.tmp
+*.stl
+*.sc
+/dist/
+/.local/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.~*.lock
+*.gcode
+!/models/*.sc
+!/models/*.3mf
+!/models/*.stl
