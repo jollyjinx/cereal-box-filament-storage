@@ -2,6 +2,12 @@
 
 Build a lightweight spool holder and editable snap-in labels for a **Kichly 4 L cereal box**. Both holders use the same removable ring for a 41 mm hygrometer.
 
+| Filament storage in use | Printed parts up close |
+| :---: | :---: |
+| [![Two boxes with PETG Matte and PLA matte labels and front-facing hygrometers](images/printed-boxes.jpg)](images/printed-boxes.jpg) | [![Two printed frames, a round hygrometer and five two-colour labels on a workbench](images/printed-parts.jpg)](images/printed-parts.jpg) |
+
+These photos show earlier test prints. The current labels have a straight lower edge between rounded corners and six reinforced hooks. The render below shows the parts you can download.
+
 ![Two spool holders with orange snap rings and five straight-edged labels](images/01-filament-storage.png)
 
 [Download the models](models/) · [GitHub](https://github.com/jollyjinx/cereal-box-filament-storage) · [Gitmaster](https://gitmaster.jinx.eu/jnxpublic/cereal-box-filament-storage) · [MIT License](LICENSE)

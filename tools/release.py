@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+README_PHOTOS = ["images/printed-boxes.jpg", "images/printed-parts.jpg"]
 GALLERY = [
     "THINGIVERSE.md",
     "images/01-filament-storage.png",
@@ -27,6 +28,7 @@ SOURCES = [
     "tools/render_gallery.py",
     "AGENTS.md",
     "README.md",
+    *README_PHOTOS,
     *GALLERY,
     "requirements.txt",
     "tools/geometry.py",
@@ -277,7 +279,7 @@ if __name__ == "__main__":
     package("cereal-box-filament-storage-source", SOURCES)
     package(
         "cereal-box-filament-storage-models",
-        ["LICENSE", "README.md", *GALLERY, *portable],
+        ["LICENSE", "README.md", *README_PHOTOS, *GALLERY, *portable],
     )
     package("cereal-box-filament-storage-thingiverse", GALLERY)
     if args.local_models:
