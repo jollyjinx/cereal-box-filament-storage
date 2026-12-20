@@ -13,6 +13,7 @@ DIST = ROOT / "dist"
 README_PHOTOS = ["images/printed-boxes.jpg", "images/printed-parts.jpg"]
 GALLERY = [
     "THINGIVERSE.md",
+    *README_PHOTOS,
     "images/01-filament-storage.png",
     "images/02-label-detail.png",
     "images/03-labels-front.png",
@@ -28,7 +29,6 @@ SOURCES = [
     "tools/render_gallery.py",
     "AGENTS.md",
     "README.md",
-    *README_PHOTOS,
     *GALLERY,
     "requirements.txt",
     "tools/geometry.py",
@@ -279,7 +279,7 @@ if __name__ == "__main__":
     package("cereal-box-filament-storage-source", SOURCES)
     package(
         "cereal-box-filament-storage-models",
-        ["LICENSE", "README.md", *README_PHOTOS, *GALLERY, *portable],
+        ["LICENSE", "README.md", *GALLERY, *portable],
     )
     package("cereal-box-filament-storage-thingiverse", GALLERY)
     if args.local_models:

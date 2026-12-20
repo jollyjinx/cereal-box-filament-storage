@@ -6,11 +6,11 @@ Build a lightweight spool holder and editable snap-in labels for a **Kichly 4 L 
 | :---: | :---: |
 | [![Two boxes with PETG Matte and PLA matte labels and front-facing hygrometers](images/printed-boxes.jpg)](images/printed-boxes.jpg) | [![Two printed frames, a round hygrometer and five two-colour labels on a workbench](images/printed-parts.jpg)](images/printed-parts.jpg) |
 
-These photos show earlier test prints. The current labels have a straight lower edge between rounded corners and six reinforced hooks. The render below shows the parts you can download.
+The first two photos show earlier test prints, edited with AI to illustrate the current rectangular labels. Each label has a straight lower edge between rounded corners and six reinforced hooks. The renders show the downloadable models.
 
 ![Two spool holders with orange snap rings and five straight-edged labels](images/01-filament-storage.png)
 
-[Download the models](models/) · [GitHub](https://github.com/jollyjinx/cereal-box-filament-storage) · [Gitmaster](https://gitmaster.jinx.eu/jnxpublic/cereal-box-filament-storage) · [MIT License](LICENSE)
+[Download the models](models/) · [Thingiverse](https://www.thingiverse.com/thing:7454433) · [GitHub](https://github.com/jollyjinx/cereal-box-filament-storage) · [Gitmaster](https://gitmaster.jinx.eu/jnxpublic/cereal-box-filament-storage) · [MIT License](LICENSE)
 
 | Choose | Parts | Estimated filament | Estimated time |
 | --- | --- | ---: | ---: |

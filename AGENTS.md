@@ -44,8 +44,8 @@ python3 tools/release.py --local-models
 
 `python3 tools/release.py` creates the source archive and a separate Thingiverse gallery under `dist/`. Update the explicit file lists when adding sources or gallery images. The optional local archive checks parameter bindings, labels, object names and face counts. It requires the complete build including the Blender previews. All archives exclude third-party source files and repository history.
 
-Show the two photos of earlier prints at the top of README.md. Only use the JPEG copies listed in `README_PHOTOS` with camera and location metadata removed. Keep camera originals and prompts private.
+Show the two photos of earlier prints at the top of README.md and first in the Thingiverse gallery. Use the boxes as the cover, followed by the printed parts. Keep the note explaining that AI edits illustrate the rectangular labels. Check the order on the live page after saving. Only use the JPEG copies listed in `README_PHOTOS` with camera and location metadata removed. Keep camera originals and prompts private.
 
-Use the seven numbered images for Thingiverse. Render gallery images 1–4 with Blender in background mode using `--python tools/render_gallery.py`. Check the straight bottom edge, front reading order and six hooks before publishing. Image 5 shows the clip in SolidCraft. Images 6 and 7 show the holder assemblies.
+Follow the photos with the seven numbered PNGs. Render files 01–04 with Blender in background mode using `--python tools/render_gallery.py`. Check the straight bottom edge, front reading order and six hooks before publishing. File 05 shows the clip in SolidCraft. Files 06 and 07 show the holder assemblies.
 
 The Git repositories use MIT. Include LICENSE in every Git distribution. The Thingiverse edition uses CC BY-SA. Keep the local archive private. Do not publish, change licensing or rewrite history without instructions.

@@ -8,6 +8,8 @@ tags: [filament_storage, cereal_box, spool_holder, hygrometer, desiccant, filame
 
 See which filament is inside a Kichly 4 L cereal box without opening it. The material label snaps into the lid latch, and a round hygrometer faces out below the spool. When you change materials, release the two end hooks and ease the label out from behind. Clip in the next one.
 
+The first two photos show earlier test prints, edited with AI to illustrate the current rectangular labels. Each label has a straight lower edge between rounded corners and six reinforced hooks. The renders show the downloadable models.
+
 Choose the **open frame** for desiccant sachets or the **integrated box** with a perforated lid for loose beads. Both use the same snap-in ring. The open frame takes about 23 g of PETG including the ring. The version with the compartment and lid takes about 37 g. Both holders have been checked in CAD and sliced. Physical fit and snap force still need testing.
 
 In SolidCraft, open **Change Parameters → Favorites** to change the frame size, spool diameter, gauge fit and snap engagement. The compartment version also exposes the lid clearance, slot width and box height. Use beads larger than 1.6 mm.
@@ -33,12 +35,12 @@ Patrick Stein (jollyjinx) offers this Thingiverse edition under Creative Commons
 
 ## Gallery order
 
-All views show the published geometry. Image 5 is the SolidCraft viewport. The remaining images are Blender renders.
-
-1. [Cover](images/01-filament-storage.png) — Both holders with five filament labels.
-2. [Label detail](images/02-label-detail.png) — Straight lower edges, rounded corners and a rear view.
-3. [All 40 labels](images/03-labels-front.png) — Front view in row and column order.
-4. [Print orientation](images/04-labels-print-bed.png) — Face-down labels with the clips up.
-5. [Parametric clip](images/05-parametric-clip.png) — Four reinforced spring fingers and two curved end hooks with broad, tapered feet. Try the single fit test before printing all 40.
-6. [Compartment version](images/06-holder-with-box.png) — Integrated box with 39 ventilation slots and two side catches.
-7. [Open version](images/07-open-holder.png) — Rear brace and space for sachets.
+1. [Boxes in use](images/printed-boxes.jpg) — Cover photo of two boxes with labels and front-facing hygrometers.
+2. [Printed parts](images/printed-parts.jpg) — Earlier frames, a hygrometer and five two-colour labels.
+3. [Current models](images/01-filament-storage.png) — Both holders with five filament labels.
+4. [Label detail](images/02-label-detail.png) — Straight lower edges, rounded corners and a rear view.
+5. [All 40 labels](images/03-labels-front.png) — Front view in row and column order.
+6. [Print orientation](images/04-labels-print-bed.png) — Face-down labels with the clips up.
+7. [Parametric clip](images/05-parametric-clip.png) — SolidCraft view of four reinforced spring fingers and two curved end hooks with broad, tapered feet.
+8. [Compartment version](images/06-holder-with-box.png) — Integrated box with 39 ventilation slots and two side catches.
+9. [Open version](images/07-open-holder.png) — Rear brace and space for sachets.
