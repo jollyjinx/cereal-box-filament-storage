@@ -129,10 +129,12 @@ def save(name):
     bpy.ops.render.render(write_still=True)
 
 
-def open_plate(name, size, centres, caption_text):
-    """Place complete 3MF builds at the given frame centres in bed coordinates."""
+def open_plate(name, size, stem, caption_text):
+    """Render the exact build positions from a downloadable multi-set plate."""
     from mathutils import Matrix
 
+    root = model(stem)
+    items = root.findall("./{*}build/{*}item")
     bed_x, bed_y = size
     setup(bed_y * 1.43, math.radians(61))
     bpy.context.scene.objects["Plane"].location.z = -0.5
@@ -170,42 +172,26 @@ def open_plate(name, size, centres, caption_text):
 
     bpy.ops.object.text_add(location=(0, -bed_y / 20 + 1.05, 0.003))
     caption = bpy.context.object
-    caption.data.body = (
-        f"{caption_text}     /     {len(centres)} SETS     /     {bed_x} × {bed_y} mm"
-    )
+    caption.data.body = f"{caption_text}     /     {len(items) // 2} SETS     /     {bed_x} × {bed_y} mm"
     caption.data.size = bed_y / 345
     caption.data.align_x = "CENTER"
     caption.data.align_y = "CENTER"
     caption.data.materials.append(materials["ink"])
 
-    root = model("spool-holder-without-desiccant-box")
     parts = {obj.get("id"): obj for obj in root.findall(".//{*}object")}
-    items = root.findall("./{*}build/{*}item")
-    frame = next(
-        i for i in items if parts[i.get("objectid")].get("name").startswith("base-")
-    )
-    origin = Vector(list(map(float, frame.get("transform").split()[9:])))
     for item in items:
         part = parts[item.get("objectid")]
         values = list(map(float, item.get("transform").split()))
         # 3MF uses row vectors. Convert to Blender's column-vector convention.
         pose = Matrix([values[i : i + 3] for i in (0, 3, 6)]).transposed().to_4x4()
-        pose.translation = Vector(values[9:]) - origin
+        pose.translation = Vector(values[9:])
         colour = "ring" if part.get("name") == "snap-in-ring" else "frame"
-        for x, y, angle in centres:
-            mesh(part, colour, (x - bed_x / 2, y - bed_y / 2, 0), angle, transform=pose)
+        mesh(part, colour, (-bed_x / 2, -bed_y / 2, 0), transform=pose)
     save(name)
 
 
-open_plate(
-    "08-open-holder-print-bed", (256, 256), [(x, 128, 0) for x in (48, 128, 208)], "X2D"
-)
-open_plate(
-    "09-h3c-print-bed",
-    (330, 320),
-    [(x, 119, 0) for x in (45, 125, 205, 285)] + [(165, 266, math.pi / 2)],
-    "H3C",
-)
+open_plate("08-open-holder-print-bed", (256, 256), "open-holder-3x-x2d", "X2D")
+open_plate("09-h3c-print-bed", (330, 320), "open-holder-5x-h3c", "H3C")
 if "--plate-only" in sys.argv:
     sys.exit(0)
 

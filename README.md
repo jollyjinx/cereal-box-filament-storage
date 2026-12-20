@@ -27,7 +27,7 @@ Estimates include preparation time in Bambu Studio 02.09.02.65 with a 0.4 mm noz
 2. Choose the [holder with a compartment](models/spool-holder-with-desiccant-box.3mf) or the [open holder](models/spool-holder-without-desiccant-box.3mf). Individual STL files are in [models](models/).
 3. Start with the [five-label sample](models/sample-labels.3mf) before printing the [full set of 40](models/filament-labels.3mf).
 
-The 3MF files contain geometry in millimetres. Select your printer, plate and materials in the slicer. Keep the two volumes of each label together and assign contrasting filaments to the body and lettering. Check the first two layers in the preview. The editable SolidCraft files use the same names with a `.sc` extension.
+The 3MF files contain geometry in millimetres. Select your printer, plate and materials in the slicer. Keep the two volumes of each label together and assign contrasting filaments to the body and lettering. Check the first two layers in the preview. The editable SolidCraft files use the same names with a `.sc` extension. Both multi-set plates use [the open holder design](models/spool-holder-without-desiccant-box.sc).
 
 ## Licence
 
@@ -70,13 +70,11 @@ The four individual holder STLs provide both bases, one shared `snap-in-ring.stl
 | X2D · 3 sets · 256 × 256 mm | H3C · 5 sets · 330 × 320 mm |
 | :---: | :---: |
 | [![Three open holders with their rings nested inside](images/08-open-holder-print-bed.png)](images/08-open-holder-print-bed.png) | [![Four open holders side by side and a fifth across the back of the H3C plate](images/09-h3c-print-bed.png)](images/09-h3c-print-bed.png) |
+| [Download 3 sets for X2D](models/open-holder-3x-x2d.3mf) · 62.79 g · 2 h 32 min | [Download 5 sets for H3C](models/open-holder-5x-h3c.3mf) · 104.53 g · 3 h 31 min |
 
-The [open-holder 3MF](models/spool-holder-without-desiccant-box.3mf) contains one set. Duplicate the frame and ring together, keeping each ring flat inside its frame. The orange rings highlight placement. You can print everything in one colour.
+Each file includes one snap-in ring per open frame. The X2D plate holds three sets side by side. The H3C plate holds four side by side and a fifth turned 90° across the back. The parallel frames are 13 mm apart. The orange rings highlight placement. One colour is enough.
 
-- **X2D** — Place three frame centres at X = 48, 128 and 208 mm, all at Y = 128 mm.
-- **H3C** — Place four frame centres at X = 45, 125, 205 and 285 mm, all at Y = 119 mm. Rotate a fifth set 90° counterclockwise and centre its frame at (165, 266) mm.
-
-Both layouts leave 13 mm between parallel frames. Print by layer with the ring brims off. Check the first layer for separation. These layouts were sliced in Bambu Studio with a 0.4 mm nozzle and 0.2 mm layers.
+Select the matching printer and keep the saved scale and positions. **Leave auto-arrange off.** Print by layer without supports or brims. Check the first layer for a gap between each ring and frame. Estimates above are from Bambu Studio with PETG HF, a textured PEI plate, a 0.4 mm nozzle and 0.2 mm layers.
 
 ## Print the labels
 

@@ -11,6 +11,7 @@ from create_holders import assemble, write_stl, fit_sample, plate_poses
 from create_labels import Sheet
 from export_labels import export_geometry, inscriptions, parts
 from geometry import BUILD, ROOT, replace_mesh, solid
+from holder_plates import write_plates
 from release import HOLDERS, LABELS, check_label_design
 
 TYPES = b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'
@@ -122,6 +123,7 @@ def main():
                     sc.with_suffix(".3mf"),
                     [(names[i], [(m, 0)], poses[i]) for i, m in meshes.items()],
                 )
+        write_plates(tmp)
         dest = ROOT / "models"
         dest.mkdir(exist_ok=True)
         for path in tmp.iterdir():

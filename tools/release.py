@@ -8,6 +8,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from holder_plates import LAYOUTS, MODEL, SINGLE, plate_xml
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 README_PHOTOS = ["images/printed-boxes.jpg", "images/printed-parts.jpg"]
@@ -28,6 +30,7 @@ SOURCES = [
     ".gitignore",
     "LICENSE",
     "tools/public_models.py",
+    "tools/holder_plates.py",
     "tools/render_gallery.py",
     "AGENTS.md",
     "README.md",
@@ -193,6 +196,21 @@ def portable_files():
             assert len(root.findall(".//{*}item")) == n
             assert len(root.findall(".//{*}mesh")) == n * (2 if stem in LABELS else 1)
         files.append("models/" + path.name)
+    with ZipFile(ROOT / "models" / SINGLE) as source:
+        for stem, centres in LAYOUTS.items():
+            path = ROOT / "models" / (stem + ".3mf")
+            with ZipFile(path) as z:
+                assert z.testzip() is None
+                assert sorted(z.namelist()) == sorted(source.namelist())
+                doc = z.read(MODEL)
+                assert doc == plate_xml(source.read(MODEL), stem), path
+                items = ET.fromstring(doc).findall("./{*}build/{*}item")
+                assert (
+                    len(items)
+                    == len({i.get("transform") for i in items})
+                    == 2 * len(centres)
+                )
+            files.append("models/" + path.name)
     for stem in HOLDERS + LABELS + ["label-blank"]:
         path = ROOT / "models" / (stem + ".sc")
         with ZipFile(path) as z:

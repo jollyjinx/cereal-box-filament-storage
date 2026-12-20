@@ -21,7 +21,7 @@ The full sheet has 40 straight-edged filament labels. The six-hook clip has pass
 - **Holders** — PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Print by layer. The ring fits inside the open frame for printing with just 0.2 mm clearance. Keep the ring brim off and check the first layer for separation.
 - **Labels** — Two contrasting PLA colours, 0.4 mm nozzle and 0.2 mm layers. Print face down. Both colours appear in each of the first two layers.
 
-**Print several open holders on one plate.** The 3MF contains one set. Duplicate the frame and ring together, keeping each ring flat inside its frame. On the X2D (256 × 256 mm), place three sets side by side with 80 mm between frame centres. On the H3C (330 × 320 mm), place four sets side by side and rotate a fifth set 90° across the back. Print by layer with the ring brims off. The orange rings highlight placement. One colour is enough.
+**Print several open holders on one plate.** Choose `open-holder-3x-x2d.3mf` for three sets on a 256 × 256 mm bed or `open-holder-5x-h3c.3mf` for five on a 330 × 320 mm bed. The fifth set lies across the back. Keep the saved positions and scale. Print by layer without brims or supports. Each ring sits flat inside its frame with 0.2 mm clearance. Check the first layer for separation. The orange rings highlight placement. One colour is enough.
 
 ## Assembly
 
