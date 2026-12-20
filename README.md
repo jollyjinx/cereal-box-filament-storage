@@ -31,7 +31,7 @@ The 3MF files contain geometry in millimetres. Select your printer, plate and ma
 
 ## Licence
 
-Copyright © 2026 Patrick Stein. The project code, documentation, CAD designs, printable geometry and gallery renders in this repository are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies. Separately installed software, dependencies and fonts retain their own licences. The Thingiverse edition is also offered under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+Copyright © 2026 Patrick Stein. The project code, documentation, CAD designs, printable geometry and gallery renders in this repository are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies. Separately installed software, dependencies and fonts retain their own licences. The Thingiverse and MakerWorld editions use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Customise a holder
 

@@ -256,12 +256,12 @@ def thingiverse_files(portable):
                             )
                             data = data.replace(
                                 b'<metadata name="License">MIT</metadata>',
-                                b'<metadata name="License">CC BY-SA</metadata>',
+                                b'<metadata name="License">CC BY 4.0</metadata>',
                             )
                         out.writestr(part, data)
         cad.writestr(
             "Attribution.txt",
-            "Cereal Box Filament Storage by Patrick Stein (jollyjinx)\nThingiverse edition: Creative Commons Attribution-ShareAlike\nhttps://github.com/jollyjinx/cereal-box-filament-storage\n",
+            "Cereal Box Filament Storage by Patrick Stein (jollyjinx)\nThingiverse edition: Creative Commons Attribution 4.0 International\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://github.com/jollyjinx/cereal-box-filament-storage\n",
         )
     for image in GALLERY[1:]:
         shutil.copyfile(ROOT / image, folder / Path(image).name)

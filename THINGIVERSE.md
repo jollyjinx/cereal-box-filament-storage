@@ -33,7 +33,7 @@ The full sheet has 40 straight-edged filament labels. The six-hook clip has pass
 
 Download the CAD archive for the five editable SolidCraft files. The portable 3MF files contain geometry only. Choose a printer profile and assign the body and lettering filaments before slicing. Try both fit-test STLs first.
 
-Patrick Stein (jollyjinx) offers this Thingiverse edition under Creative Commons Attribution-ShareAlike. The [GitHub repository](https://github.com/jollyjinx/cereal-box-filament-storage) and [Gitmaster mirror](https://gitmaster.jinx.eu/jnxpublic/cereal-box-filament-storage) offer the project under MIT.
+Patrick Stein (jollyjinx) offers this Thingiverse edition under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The [GitHub repository](https://github.com/jollyjinx/cereal-box-filament-storage) and [Gitmaster mirror](https://gitmaster.jinx.eu/jnxpublic/cereal-box-filament-storage) offer the project under MIT.
 
 ## Gallery order
 
