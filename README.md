@@ -65,6 +65,19 @@ For a quick fit test, print `holder-fit-test.stl` first. It contains the complet
 
 The four individual holder STLs provide both bases, one shared `snap-in-ring.stl` and `desiccant-lid.stl`. Preview colours distinguish the parts. Both holders can be printed in a single colour. The fit checks cover geometry and simulated tab movement. The new designs still need a physical check for container fit, snap force and fatigue life. The clearance check uses 66 and 68 mm wide spools with 4 mm flanges and a 17 mm deep hygrometer body.
 
+### Print several open holders on one plate
+
+| X2D · 3 sets · 256 × 256 mm | H3C · 5 sets · 330 × 320 mm |
+| :---: | :---: |
+| [![Three open holders with their rings nested inside](images/08-open-holder-print-bed.png)](images/08-open-holder-print-bed.png) | [![Four open holders side by side and a fifth across the back of the H3C plate](images/09-h3c-print-bed.png)](images/09-h3c-print-bed.png) |
+
+The [open-holder 3MF](models/spool-holder-without-desiccant-box.3mf) contains one set. Duplicate the frame and ring together, keeping each ring flat inside its frame. The orange rings highlight placement. You can print everything in one colour.
+
+- **X2D** — Place three frame centres at X = 48, 128 and 208 mm, all at Y = 128 mm.
+- **H3C** — Place four frame centres at X = 45, 125, 205 and 285 mm, all at Y = 119 mm. Rotate a fifth set 90° counterclockwise and centre its frame at (165, 266) mm.
+
+Both layouts leave 13 mm between parallel frames. Print by layer with the ring brims off. Check the first layer for separation. These layouts were sliced in Bambu Studio with a 0.4 mm nozzle and 0.2 mm layers.
+
 ## Print the labels
 
 ![Five label faces with a straight bottom edge and one label showing the six catches](images/02-label-detail.png)

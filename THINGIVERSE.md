@@ -21,6 +21,8 @@ The full sheet has 40 straight-edged filament labels. The six-hook clip has pass
 - **Holders** — PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Print by layer. The ring fits inside the open frame for printing with just 0.2 mm clearance. Keep the ring brim off and check the first layer for separation.
 - **Labels** — Two contrasting PLA colours, 0.4 mm nozzle and 0.2 mm layers. Print face down. Both colours appear in each of the first two layers.
 
+**Print several open holders on one plate.** The 3MF contains one set. Duplicate the frame and ring together, keeping each ring flat inside its frame. On the X2D (256 × 256 mm), place three sets side by side with 80 mm between frame centres. On the H3C (330 × 320 mm), place four sets side by side and rotate a fifth set 90° across the back. Print by layer with the ring brims off. The orange rings highlight placement. One colour is enough.
+
 ## Assembly
 
 1. Check that the two spring tabs at the rounded end move freely. Point the ring’s reinforcing ribs towards the spool. Press both feet straight down together until they click into place.
@@ -38,9 +40,11 @@ Patrick Stein (jollyjinx) offers this Thingiverse edition under Creative Commons
 1. [Boxes in use](images/printed-boxes.jpg) — Cover photo of two boxes with labels and front-facing hygrometers.
 2. [Printed parts](images/printed-parts.jpg) — Earlier frames, a hygrometer and five two-colour labels.
 3. [Current models](images/01-filament-storage.png) — Both holders with five filament labels.
-4. [Label detail](images/02-label-detail.png) — Straight lower edges, rounded corners and a rear view.
-5. [All 40 labels](images/03-labels-front.png) — Front view in row and column order.
-6. [Print orientation](images/04-labels-print-bed.png) — Face-down labels with the clips up.
-7. [Parametric clip](images/05-parametric-clip.png) — SolidCraft view of four reinforced spring fingers and two curved end hooks with broad, tapered feet.
-8. [Compartment version](images/06-holder-with-box.png) — Integrated box with 39 ventilation slots and two side catches.
-9. [Open version](images/07-open-holder.png) — Rear brace and space for sachets.
+4. [Three open holders on one plate](images/08-open-holder-print-bed.png) — Each ring lies flat inside its frame.
+5. [Five open holders on the H3C](images/09-h3c-print-bed.png) — Rotate the fifth frame and ring together across the back.
+6. [Label detail](images/02-label-detail.png) — Straight lower edges, rounded corners and a rear view.
+7. [All 40 labels](images/03-labels-front.png) — Front view in row and column order.
+8. [Print orientation](images/04-labels-print-bed.png) — Face-down labels with the clips up.
+9. [Parametric clip](images/05-parametric-clip.png) — SolidCraft view of four reinforced spring fingers and two curved end hooks with broad, tapered feet.
+10. [Compartment version](images/06-holder-with-box.png) — Integrated box with 39 ventilation slots and two side catches.
+11. [Open version](images/07-open-holder.png) — Rear brace and space for sachets.

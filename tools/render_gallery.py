@@ -15,18 +15,24 @@ if preview:
     OUT = ROOT / ".local" / "mit"
 
 
-def objects(name):
+def model(name):
     with zipfile.ZipFile(ROOT / "models" / (name + ".3mf")) as z:
-        root = ET.fromstring(z.read("3D/3dmodel.model"))
+        return ET.fromstring(z.read("3D/3dmodel.model"))
+
+
+def objects(name):
+    root = model(name)
     return [
         obj for obj in root.findall(".//{*}object") if obj.find("{*}mesh") is not None
     ]
 
 
-def mesh(obj, colour, place, angle=0, front=False, offset=0):
+def mesh(obj, colour, place, angle=0, front=False, offset=0, transform=None):
     vertices = []
     for p in obj.findall(".//{*}vertex"):
         x, y, z = [float(p.get(k)) for k in "xyz"]
+        if transform is not None:
+            x, y, z = transform @ Vector((x, y, z))
         z += offset
         if front:
             x, z = -x, 5.6 - z
@@ -118,8 +124,90 @@ def setup(width, elevation, ratio=4 / 3, dark=False):
 
 
 def save(name):
+    OUT.mkdir(exist_ok=True, parents=True)
     sc.render.filepath = str(OUT / (name + ".png"))
     bpy.ops.render.render(write_still=True)
+
+
+def open_plate(name, size, centres, caption_text):
+    """Place complete 3MF builds at the given frame centres in bed coordinates."""
+    from mathutils import Matrix
+
+    bed_x, bed_y = size
+    setup(bed_y * 1.43, math.radians(61))
+    bpy.context.scene.objects["Plane"].location.z = -0.5
+    for key, rgb in [
+        ("plate", (0.027, 0.038, 0.052)),
+        ("grid", (0.102, 0.132, 0.157)),
+        ("ink", (0.65, 0.72, 0.77)),
+    ]:
+        mat = materials["ground"].copy()
+        mat.name = key
+        shader = mat.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Base Color"].default_value = (*rgb, 1)
+        shader.inputs["Roughness"].default_value = 0.78
+        materials[key] = mat
+
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -0.25))
+    plate = bpy.context.object
+    plate.dimensions = (bed_x / 10, bed_y / 10, 0.5)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    plate.data.materials.append(materials["plate"])
+    bevel = plate.modifiers.new("Plate edge", "BEVEL")
+    bevel.width = 0.18
+    bevel.segments = 6
+    for across, span, length in [(True, bed_y, bed_x), (False, bed_x, bed_y)]:
+        limit = (span - 6) // 20
+        for i in range(-limit, limit + 1):
+            bpy.ops.mesh.primitive_plane_add(
+                size=1, location=(0, i, 0.001) if across else (i, 0, 0.001)
+            )
+            line = bpy.context.object
+            width = 0.028 if i % 5 == 0 else 0.014
+            run = (length - 6) / 10
+            line.dimensions = (run, width, 0) if across else (width, run, 0)
+            line.data.materials.append(materials["grid"])
+
+    bpy.ops.object.text_add(location=(0, -bed_y / 20 + 1.05, 0.003))
+    caption = bpy.context.object
+    caption.data.body = (
+        f"{caption_text}     /     {len(centres)} SETS     /     {bed_x} × {bed_y} mm"
+    )
+    caption.data.size = bed_y / 345
+    caption.data.align_x = "CENTER"
+    caption.data.align_y = "CENTER"
+    caption.data.materials.append(materials["ink"])
+
+    root = model("spool-holder-without-desiccant-box")
+    parts = {obj.get("id"): obj for obj in root.findall(".//{*}object")}
+    items = root.findall("./{*}build/{*}item")
+    frame = next(
+        i for i in items if parts[i.get("objectid")].get("name").startswith("base-")
+    )
+    origin = Vector(list(map(float, frame.get("transform").split()[9:])))
+    for item in items:
+        part = parts[item.get("objectid")]
+        values = list(map(float, item.get("transform").split()))
+        # 3MF uses row vectors. Convert to Blender's column-vector convention.
+        pose = Matrix([values[i : i + 3] for i in (0, 3, 6)]).transposed().to_4x4()
+        pose.translation = Vector(values[9:]) - origin
+        colour = "ring" if part.get("name") == "snap-in-ring" else "frame"
+        for x, y, angle in centres:
+            mesh(part, colour, (x - bed_x / 2, y - bed_y / 2, 0), angle, transform=pose)
+    save(name)
+
+
+open_plate(
+    "08-open-holder-print-bed", (256, 256), [(x, 128, 0) for x in (48, 128, 208)], "X2D"
+)
+open_plate(
+    "09-h3c-print-bed",
+    (330, 320),
+    [(x, 119, 0) for x in (45, 125, 205, 285)] + [(165, 266, math.pi / 2)],
+    "H3C",
+)
+if "--plate-only" in sys.argv:
+    sys.exit(0)
 
 
 open_parts = objects("spool-holder-without-desiccant-box")

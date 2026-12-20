@@ -48,6 +48,8 @@ Show the two photos of earlier prints at the top of README.md and first in the T
 
 In the cover photo, only the white inserts have straight lower edges. Preserve the sloping sides and curved lower rims of the clear plastic latches. Check both outlines against the camera photo before replacing the cover.
 
-Follow the photos with the seven numbered PNGs. Render files 01–04 with Blender in background mode using `--python tools/render_gallery.py`. Check the straight bottom edge, front reading order and six hooks before publishing. File 05 shows the clip in SolidCraft. Files 06 and 07 show the holder assemblies.
+Follow the photos with the nine PNGs in the order listed in THINGIVERSE.md. Render files 01–04 and 08–09 with Blender in background mode using `--python tools/render_gallery.py`. Check the straight bottom edge, front reading order and six hooks before publishing. File 05 shows the clip in SolidCraft. Files 06 and 07 show the holder assemblies.
+
+For images 08 and 09 alone, use `blender --background --factory-startup --python tools/render_gallery.py -- --plate-only`. Both views use the public 3MF build transforms. Slice temporary plates at the frame centres in README.md and check six X2D and ten H3C object IDs. The X2D test used 5 mm outer frame brims and no ring brims. The H3C test used a textured PEI plate, PETG HF and no brims. Bambu Studio 02.09.02.65 reported success for both layouts. The H3C log also contained ZFiller diagnostics and T65535. Keep the public 3MF as a single set.
 
 The Git repositories use MIT. Include LICENSE in every Git distribution. The Thingiverse edition uses CC BY-SA. Keep the local archive private. Do not publish, change licensing or rewrite history without instructions.

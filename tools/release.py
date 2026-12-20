@@ -15,6 +15,8 @@ GALLERY = [
     "THINGIVERSE.md",
     *README_PHOTOS,
     "images/01-filament-storage.png",
+    "images/08-open-holder-print-bed.png",
+    "images/09-h3c-print-bed.png",
     "images/02-label-detail.png",
     "images/03-labels-front.png",
     "images/04-labels-print-bed.png",
